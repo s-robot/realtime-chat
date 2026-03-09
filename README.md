@@ -66,9 +66,10 @@ python voice_chat.py
 
 ## 機能
 
-- リアルタイム音声認識（Whisper）
-- 音声での応答生成
-- サーバーサイドVAD（発話検出）
+- リアルタイム音声対話（Voice-to-Voice）
+- 音声認識によるトランスクリプト表示（gpt-4o-transcribe）
+- Semantic VAD による発話区間検出
+- 割り込み対応（AI応答中に話しかけると応答を停止）
 - 日本語対応
 
 ## 技術仕様
@@ -76,4 +77,5 @@ python voice_chat.py
 - サンプリングレート: 24000Hz
 - チャンネル: モノラル
 - フォーマット: PCM 16bit
-- モデル: gpt-4o-realtime-preview
+- モデル: gpt-realtime
+- 音声: alloy
