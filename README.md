@@ -4,19 +4,55 @@ OpenAI Realtime APIを使用した音声対話システムです。マイクで�
 
 ## セットアップ
 
-### 1. 仮想環境の有効化
+### 1. 仮想環境の作成と有効化
 
 ```bash
+# 仮想環境を作成（初回のみ）
+python3 -m venv venv
+
+# 仮想環境を有効化
 source venv/bin/activate
 ```
 
-### 2. 環境変数の確認
-
-`OPENAI_API_KEY` が設定されていることを確認してください。
+### 2. 依存関係のインストール
 
 ```bash
-echo $OPENAI_API_KEY
+pip install -r requirements.txt
 ```
+
+### 3. 環境変数の設定
+
+このプログラムを実行するには、OpenAI APIキーが必要です。
+
+#### 方法1: 一時的に設定する（ターミナルを閉じると消えます）
+
+```bash
+export OPENAI_KEY="sk-xxxxxxxxxxxxxxxxxxxxxxxx"
+```
+
+#### 方法2: 永続的に設定する
+
+シェルの設定ファイルに追加します。
+
+**zsh（macOS デフォルト）の場合:**
+```bash
+echo 'export OPENAI_KEY="sk-xxxxxxxxxxxxxxxxxxxxxxxx"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+**bash の場合:**
+```bash
+echo 'export OPENAI_KEY="sk-xxxxxxxxxxxxxxxxxxxxxxxx"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+#### 設定の確認
+
+```bash
+echo $OPENAI_KEY
+```
+
+APIキーが表示されればOKです。
 
 ## 使用方法
 
